@@ -85,7 +85,17 @@
         return;
       }
       codeEl.textContent = code;
-      openBtn.href = 'splitsmart://join/' + code;
+      var playUrl = 'https://play.google.com/store/apps/details?id=com.pebbleapps.splitsmart';
+      if (/Android/i.test(navigator.userAgent)) {
+        openBtn.href =
+          'intent://join/' +
+          code +
+          '#Intent;scheme=splitsmart;package=com.pebbleapps.splitsmart;S.browser_fallback_url=' +
+          encodeURIComponent(playUrl) +
+          ';end';
+      } else {
+        openBtn.href = 'splitsmart://join/' + code;
+      }
       copyBtn.addEventListener('click', function () {
         function done() { copyBtn.textContent = 'Copied!'; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
